@@ -7,7 +7,7 @@ cachetools
 # Mounted at /flow-tool - see app.py. Pulls in its own LLM deps. Pinned to a
 # commit, not floating on main, so a build actually picks up a new release
 # instead of Heroku's build cache reusing the last clone unchanged.
-git+https://github.com/gambacloud/sfdc-flow-tool.git@ea7389d62f64b19356ab2f249c0c85ad67ca83c4
+git+https://github.com/gambacloud/sfdc-flow-tool.git@80816908924a0452eb5bb50769f4bbdece2c2630
 google-genai
 anthropic
 ollama
