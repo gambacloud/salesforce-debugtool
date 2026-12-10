@@ -1,5 +1,5 @@
 <div>
-  <router-outlet></router-outlet> 
+  <router-outlet></router-outlet>
   <app-authorization *ngIf="!token; else elseBlock"></app-authorization>
   <ng-template #elseBlock>
     <div *ngIf="User && Org  " class="header">
@@ -7,6 +7,11 @@
         [title]="currentTheme === 'old' ? 'Switch to New UI' : 'Switch to Classic UI'">
         <mat-icon>{{ currentTheme === 'old' ? 'auto_awesome' : 'format_paint' }}</mat-icon>
         {{ currentTheme === 'old' ? 'New UI' : 'Classic' }}
+      </button>
+      <button class="theme-toggle-btn js-logs-toggle-btn" (click)="toggleJsLogs()"
+        title="Show the app's JS logs in the browser console">
+        <mat-icon>{{ showJsLogs ? 'toggle_on' : 'toggle_off' }}</mat-icon>
+        JS Logs: {{ showJsLogs ? 'On' : 'Off' }}
       </button>
       <mat-grid-list cols="12" rowHeight="70px" >
 

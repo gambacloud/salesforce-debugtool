@@ -36,7 +36,12 @@
   width: 18px;
   line-height: 18px;
 }
-.right-header { 
+
+/* Sits to the left of the theme button. */
+.js-logs-toggle-btn {
+  right: 130px;
+}
+.right-header {
   text-align: right;
   position: absolute;
   right: 0;

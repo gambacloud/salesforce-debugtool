@@ -11,6 +11,7 @@ import { DataService } from "./services/data.service";
 import { Subscription } from 'rxjs';
 import { debuglog } from 'util';
 import { Debug } from './models/Debug';
+import { jsLogsEnabled, setJsLogs } from '../js-logs';
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
@@ -125,6 +126,13 @@ export class AppComponent implements OnInit{
     this.currentTheme = this.currentTheme === 'old' ? 'new' : 'old';
     document.body.classList.toggle('theme-new', this.currentTheme === 'new');
     localStorage.setItem('ui-theme', this.currentTheme);
+  }
+
+  showJsLogs = jsLogsEnabled();
+
+  toggleJsLogs(): void {
+    this.showJsLogs = !this.showJsLogs;
+    setJsLogs(this.showJsLogs);
   }
 
   addTab(selectAfterAdding: boolean) {
